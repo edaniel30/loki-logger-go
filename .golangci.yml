@@ -29,8 +29,52 @@ linters:
     - nolintlint
     - reassign
     - makezero
+    - depguard
 
   settings:
+    # Dependencies point inward: platform -> usecase -> domain. Domain and
+    # use cases know only domain types and interfaces; tests may use mocks.
+    # guardian is this repository's module path (the first line of go.mod): the
+    # only line of this file that differs between repositories.
+    depguard:
+      rules:
+        domain:
+          files:
+            - "**/internal/domain/**"
+            - "!$test"
+          deny:
+            - pkg: "github.com/edaniel30/loki-logger-go/internal/platform"
+              desc: "domain defines interfaces; platform implements them"
+            - pkg: "github.com/edaniel30/loki-logger-go/internal/usecase"
+              desc: "domain does not know the use cases"
+            - pkg: "go.mongodb.org/mongo-driver"
+              desc: "no driver in domain: IDs are strings, converted in the repository"
+            - pkg: "github.com/redis"
+              desc: "no driver in domain"
+            - pkg: "github.com/rabbitmq"
+              desc: "no driver in domain"
+            - pkg: "github.com/gin-gonic"
+              desc: "no HTTP framework in domain"
+            - pkg: "github.com/edaniel30/"
+              desc: "the platform kits belong in platform"
+        usecase:
+          files:
+            - "**/internal/usecase/**"
+            - "!$test"
+          deny:
+            - pkg: "github.com/edaniel30/loki-logger-go/internal/platform"
+              desc: "use cases depend on domain interfaces, never on platform"
+            - pkg: "go.mongodb.org/mongo-driver"
+              desc: "no driver in use cases"
+            - pkg: "github.com/redis"
+              desc: "no driver in use cases"
+            - pkg: "github.com/rabbitmq"
+              desc: "no driver in use cases: a message handler in platform converts the message"
+            - pkg: "github.com/gin-gonic"
+              desc: "no HTTP framework in use cases"
+            - pkg: "github.com/edaniel30/"
+              desc: "the platform kits belong in platform"
+
     errcheck:
       check-type-assertions: true
       check-blank: true
@@ -104,3 +148,7 @@ linters:
 issues:
   max-issues-per-linter: 0
   max-same-issues: 0
+
+formatters:
+  enable:
+    - gofmt
