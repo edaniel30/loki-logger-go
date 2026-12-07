@@ -1,4 +1,4 @@
-version: 2
+version: "2"
 
 run:
   timeout: 5m
@@ -25,50 +25,82 @@ linters:
     - nilerr
     - errorlint
     - tparallel
+    - gochecknoinits
+    - nolintlint
+    - reassign
+    - makezero
 
-linters-settings:
-  errcheck:
-    check-type-assertions: true
-    check-blank: true
+  settings:
+    errcheck:
+      check-type-assertions: true
+      check-blank: true
 
-  govet:
-    enable-all: true
-    disable:
-      - fieldalignment
+    govet:
+      enable-all: true
+      disable:
+        - fieldalignment
+        - shadow
 
-  gocritic:
-    enabled-tags:
-      - diagnostic
-      - style
-      - performance
-    disabled-checks:
-      - paramTypeCombine
-      - assignOp
+    gocritic:
+      enabled-tags:
+        - diagnostic
+        - style
+        - performance
+        - opinionated
+      disabled-checks:
+        - paramTypeCombine
+        - assignOp
+        # Passing structs by value keeps code plain; pointers only where
+        # mutation or nil is meant, never to save a copy
+        - hugeParam
+        - rangeValCopy
 
-  misspell:
-    locale: US
+    misspell:
+      locale: US
 
-  nakedret:
-    max-func-lines: 30
+    nakedret:
+      max-func-lines: 30
 
-  exhaustive:
-    default-signifies-exhaustive: true
+    exhaustive:
+      default-signifies-exhaustive: false
+      # Switches only: lookup tables keyed by an enum (role hierarchies,
+      # allowed values) list only the keys they need on purpose
+      check:
+        - switch
 
-  errorlint:
-    errorf-multi: false
+    errorlint:
+      errorf-multi: false
+
+    nolintlint:
+      require-explanation: true
+      require-specific: true
+
+  exclusions:
+    paths:
+      - docs/
+    rules:
+      - path: _test\.go
+        linters:
+          - errcheck
+          - gocritic
+          - unparam
+          - paralleltest
+
+      # Gin ctx.Error/c.Error return is intentionally discarded in handlers and middleware
+      - linters:
+          - errcheck
+        text: "Error return value of `(ctx|c)\\.Error` is not checked"
+
+      # src.Close in defer is best-effort on a read-only source
+      - linters:
+          - errcheck
+        text: "Error return value of `src\\.Close` is not checked"
+
+      # resp.Body.Close in defer is best-effort; nothing actionable can be done with the error
+      - linters:
+          - errcheck
+        text: "Error return value of `resp\\.Body\\.Close` is not checked"
 
 issues:
-  exclude-rules:
-    - path: _test\.go
-      linters:
-        - errcheck
-        - gocritic
-        - unparam
-        - paralleltest
-
-    - path: testing/
-      linters:
-        - errcheck
-
   max-issues-per-linter: 0
   max-same-issues: 0
