@@ -85,18 +85,18 @@ type Config struct {
 //	)
 func DefaultConfig() *Config {
 	return &Config{
-		AppName:           "app",
-		AppVersion:        "1.0.0",
-		AppEnv:            "local",
-		LokiHost:    "http://localhost:3100",
-		LogLevel:    types.LevelInfo,
-		Labels:      make(types.Labels),
-		OnlyConsole: false,
-		BatchSize:         100,
-		FlushInterval:     5 * time.Second,
-		MaxRetries:        3,
-		Timeout:           10 * time.Second,
-		TraceIDExtractor:  nil,
+		AppName:          "app",
+		AppVersion:       "1.0.0",
+		AppEnv:           "local",
+		LokiHost:         "http://localhost:3100",
+		LogLevel:         types.LevelInfo,
+		Labels:           make(types.Labels),
+		OnlyConsole:      false,
+		BatchSize:        100,
+		FlushInterval:    5 * time.Second,
+		MaxRetries:       3,
+		Timeout:          10 * time.Second,
+		TraceIDExtractor: nil,
 	}
 }
 
