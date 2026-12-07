@@ -13,7 +13,7 @@ const (
 // GetCaller walks the call stack and returns the first caller outside of the logger package.
 // This approach is more resilient to refactoring than hard-coded skip depths.
 // Returns file path, line number, and ok status.
-func GetCaller() (string, int, bool) {
+func GetCaller() (file string, line int, ok bool) {
 	const maxDepth = 25 // Reasonable upper limit to prevent infinite loops
 
 	// Track if we've seen any logger frames

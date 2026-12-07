@@ -167,8 +167,9 @@ func (l *Logger) log(ctx context.Context, level types.Level, message string, fie
 	defer l.mu.RUnlock()
 
 	for _, t := range l.transports {
-		// Write to transport, errors are logged but don't stop execution
-		_ = t.Write(writeCtx, transportEntry)
+		// A failed write does not stop the other transports: the Loki transport
+		// reports its errors through OnFlushError
+		_ = t.Write(writeCtx, transportEntry) //nolint:errcheck // see above
 	}
 }
 

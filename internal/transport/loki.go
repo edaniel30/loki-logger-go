@@ -148,7 +148,7 @@ func (lt *LokiTransport) backgroundFlusher() {
 	doFlush := func() {
 		ctx, cancel := context.WithTimeout(context.Background(), lt.timeout)
 		defer cancel()
-		_ = lt.Flush(ctx) // errors reported via onFlushError callback inside Flush
+		_ = lt.Flush(ctx) //nolint:errcheck // errors reported via onFlushError callback inside Flush
 	}
 
 	for {

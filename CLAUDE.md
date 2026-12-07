@@ -242,7 +242,7 @@ Standard file structure:
 
 ### Import Ordering
 
-Enforced by `goimports` with `local-prefixes: github.com/edaniel30/loki-logger-go`
+Standard library, then third-party, then `github.com/edaniel30/loki-logger-go` packages. Not enforced by a linter: `.golangci.yml` has no `goimports` formatter.
 
 ### Documentation
 
@@ -252,8 +252,9 @@ Enforced by `goimports` with `local-prefixes: github.com/edaniel30/loki-logger-g
 
 ### Linting
 
-29 enabled linters in `.golangci.yml`:
-- `errcheck`, `staticcheck`, `govet`, `gocritic`, `gofmt`, `goimports`
+23 enabled linters in `.golangci.yml` (same config as the services), among them
+`errcheck`, `staticcheck`, `govet`, `gocritic`, `misspell`, `exhaustive` and `nolintlint`.
+CI runs golangci-lint at the pinned version of `ci.yml`.
 - Coverage: 90% minimum enforced by Makefile
 
 ---
