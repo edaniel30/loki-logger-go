@@ -31,7 +31,7 @@ func main() {
 	if err != nil {
 		log.Fatalf("Failed to create logger: %v", err)
 	}
-	defer func() { _ = logger.Close() }()
+	defer func() { _ = logger.Close() }() //nolint:errcheck // the example exits right after
 
 	ctx := context.Background()
 

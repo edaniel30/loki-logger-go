@@ -309,7 +309,8 @@ func WithOnFlushErrorConsole() Option {
 					"environment": c.AppEnv,
 				},
 			}
-			_ = console.Write(context.Background(), entry)
+			// Nowhere left to report a failed write to the console
+			_ = console.Write(context.Background(), entry) //nolint:errcheck // see above
 		}
 	}
 }

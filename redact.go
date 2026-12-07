@@ -120,7 +120,7 @@ func (r *redactor) value(v any) any {
 // value. Non-JSON strings are returned unchanged.
 func (r *redactor) jsonString(s string) string {
 	trimmed := strings.TrimSpace(s)
-	if len(trimmed) == 0 || (trimmed[0] != '{' && trimmed[0] != '[') {
+	if trimmed == "" || (trimmed[0] != '{' && trimmed[0] != '[') {
 		return s
 	}
 
