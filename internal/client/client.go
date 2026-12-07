@@ -136,7 +136,8 @@ func (c *Client) formatLogLine(entry *types.Entry) (string, error) {
 // fallbackLogLine is the line sent when an entry's fields cannot be encoded:
 // its message and the encoding error, both plain strings.
 func fallbackLogLine(message string, err error) string {
-	line, _ := json.Marshal(map[string]string{
+	// A map of strings always marshals
+	line, _ := json.Marshal(map[string]string{ //nolint:errcheck // see above
 		"message":   message,
 		"log_error": "fields dropped, they could not be encoded: " + err.Error(),
 	})
