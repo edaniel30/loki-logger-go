@@ -34,8 +34,9 @@ linters:
   settings:
     # Dependencies point inward: platform -> usecase -> domain. Domain and
     # use cases know only domain types and interfaces; tests may use mocks.
-    # guardian is this repository's module path (the first line of go.mod): the
-    # only line of this file that differs between repositories.
+    # The two "<module>/internal/platform" and "<module>/internal/usecase"
+    # entries start with this repository's module path (the first line of
+    # go.mod): the only lines of this file that differ between repositories.
     depguard:
       rules:
         domain:
